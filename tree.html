@@ -103,11 +103,21 @@
 
     function buildPicker() {
         var sel = document.getElementById('treePicker');
+        var groups = {};   // a tree's `group` is an <optgroup> of the picker
         SITE.trees.forEach(function (t) {
             var opt = document.createElement('option');
             opt.value = t.key;
             opt.textContent = t.label;
-            sel.appendChild(opt);
+            var into = sel;
+            if (t.group) {
+                if (!groups[t.group]) {
+                    groups[t.group] = document.createElement('optgroup');
+                    groups[t.group].label = t.group;
+                    sel.appendChild(groups[t.group]);
+                }
+                into = groups[t.group];
+            }
+            into.appendChild(opt);
         });
         sel.value = currentTreeKey();
         // Trees are switched in place: destroy() unmounts the old viewer

@@ -109,7 +109,7 @@
     <h2>Trees</h2>
     <div class="grid" id="grid"></div>
 
-    <h2>About these trees</h2>
+    <h2 id="aboutHeading">About these trees</h2>
     <div class="about" id="about"></div>
 </main>
 
@@ -143,8 +143,26 @@
 
         // A card per tree. It opens only once its file is there: a tree
         // still being inferred is listed, greyed, and says so.
-        var grid = document.getElementById('grid');
+        // A tree may name a `group`: each group gets its own heading and
+        // grid, in the order the groups first appear in the list.
+        var firstGrid = document.getElementById('grid');
+        var grids = {};
+        var gridOf = function (group) {
+            if (!group) {
+                return firstGrid;
+            }
+            if (!grids[group]) {
+                var h = el('h2', null, group);
+                var g = el('div', 'grid');
+                var about = document.getElementById('aboutHeading');
+                about.parentNode.insertBefore(h, about);
+                about.parentNode.insertBefore(g, about);
+                grids[group] = g;
+            }
+            return grids[group];
+        };
         site.trees.forEach(function (t) {
+            var grid = gridOf(t.group);
             var card = el('div', 'card pending');
             card.appendChild(el('h3', null, t.label));
             card.appendChild(el('p', null, t.desc));

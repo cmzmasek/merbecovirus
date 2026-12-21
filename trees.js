@@ -7,6 +7,9 @@
 //   label   the card's and the picker's title
 //   desc    what the tree is, in a sentence or two
 //   method  how it was inferred, shown small under the description
+//   group   optional: trees naming the same group share a heading (index.html)
+//           and a section of the picker (tree.html); without one a tree sits
+//           under "Trees"
 //   config  optional launch settings for the viewer, merged over the defaults
 window.MERBECOVIRUS = {
     // the download the trees were built from
