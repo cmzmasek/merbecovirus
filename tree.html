@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="images/archaeopteryx-logo.png">
+    <title>Merbecovirus — tree</title>
+
+    <!-- Everything is served from this site: no external dependency to
+         expire. Load order matters: sax before phyloxml, and forester,
+         phyloxml and d3 before archaeopteryx. lib/ is a copy of the viewer's
+         own (sync-lib.sh refreshes it). -->
+    <script src="lib/d3.v7.min.js"></script>
+    <script src="lib/sax.js"></script>
+    <script src="lib/jspdf.umd.min.js"></script>
+    <script src="lib/svg2pdf.umd.min.js"></script>
+    <script src="lib/phyloxml.js"></script>
+    <script src="lib/forester.js"></script>
+    <script src="lib/archaeopteryx.js"></script>
+    <script src="draggable-toolbar.js"></script>
+    <script src="lib/canvg.global.js"></script>
+    <script src="trees.js"></script>
+
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* A floating card in the top-right corner, clear of the viewer's own
+           control panel (top-left), and draggable (draggable-toolbar.js). */
+        #toolbar {
+            position: fixed;
+            top: 10px;
+            right: 12px;
+            z-index: 1000;
+            width: 260px;
+            padding: 9px 12px;
+            background: rgba(34, 48, 60, 0.95);
+            color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            font-size: 13px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+        }
+        #toolbar.dragging { cursor: grabbing; }
+        #toolbar .title { font-weight: 600; font-style: italic; }
+        #toolbar a { color: #7fc4ff; text-decoration: none; }
+        #toolbar select {
+            font-size: 13px;
+            padding: 4px 6px;
+            width: 100%;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+        #toolbar .desc {
+            display: block;
+            color: #b9c6d1;
+            margin-top: 6px;
+            line-height: 1.35;
+        }
+        #phylogram1 {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+        #errbox {
+            color: #a00;
+            margin: 0;
+            padding: 10px;
+            white-space: pre-wrap;
+        }
+        #errbox:empty { display: none; }
+    </style>
+</head>
+<body>
+<div id="toolbar">
+    <span class="title">Merbecovirus</span> &nbsp;&middot;&nbsp; <a href="index.html">all trees&nbsp;↗</a>
+    <select id="treePicker" aria-label="Tree"></select>
+    <span class="desc" id="treeDesc"></span>
+    <span class="desc"><a href="#" id="shareView" title="Copies this page's address, the view included">Copy link to this view</a></span>
+</div>
+
+<pre id="errbox"></pre>
+<div id="phylogram1"></div>
+
+<script>
+    var SITE = window.MERBECOVIRUS;
+    var TREES = {};
+    SITE.trees.forEach(function (t) {
+        TREES[t.key] = t;
+    });
+    var DEFAULT_TREE = SITE.trees[0].key;
+
+    function currentTreeKey() {
+        var t = new URLSearchParams(window.location.search).get('tree');
+        return (t && TREES[t]) ? t : DEFAULT_TREE;
+    }
+
+    function buildPicker() {
+        var sel = document.getElementById('treePicker');
+        SITE.trees.forEach(function (t) {
+            var opt = document.createElement('option');
+            opt.value = t.key;
+            opt.textContent = t.label;
+            sel.appendChild(opt);
+        });
+        sel.value = currentTreeKey();
+        // Trees are switched in place: destroy() unmounts the old viewer
+        // completely. The address still tracks the choice, so deep links and
+        // the back and forward buttons keep working. The view in the hash
+        // belongs to the tree left behind and goes with it.
+        sel.addEventListener('change', function () {
+            history.pushState(null, '', '?tree=' + encodeURIComponent(sel.value));
+            loadTree();
+        });
+        window.addEventListener('popstate', function () {
+            sel.value = currentTreeKey();
+            loadTree();
+        });
+    }
+
+    function showError(msg) {
+        document.getElementById('errbox').textContent = msg;
+    }
+
+    var viewer = null;  // the handle returned by the launch
+    var loadSeq = 0;    // drops a slow fetch that finishes after a newer pick
+    var BIG_INPUT_CHARS = 1000000;   // above this, parse behind the working card
+
+    function loadTree() {
+        var key = currentTreeKey();
+        var tree = TREES[key];
+        var seq = ++loadSeq;
+        showError('');
+        document.title = 'Merbecovirus — ' + tree.label;
+        document.getElementById('treeDesc').textContent = tree.method || '';
+
+        // Almost nothing to configure: the viewer works the display out from
+        // what each tree carries. A tree's own `config` (trees.js) is merged
+        // over this.
+        var config = Object.assign({
+            enableDynamicSizing: true
+        }, tree.config || {});
+        // The view rides in the address's hash: a shared link opens the tree
+        // as it was left; every change rewrites the hash in place.
+        var view = archaeopteryx.decodeViewState(window.location.hash);
+        if (view) {
+            config.view = view;
+        }
+        config.onViewChange = function (state, encoded) {
+            history.replaceState(null, '', window.location.pathname + window.location.search + (encoded ? '#' + encoded : ''));
+        };
+
+        fetch(tree.file, {cache: 'no-cache'})
+            .then(function (r) {
+                if (r.status === 404) {
+                    throw new Error('this tree is still being inferred and is not available yet.');
+                }
+                if (!r.ok) {
+                    throw new Error('HTTP ' + r.status + ' loading ' + tree.file);
+                }
+                return r.text();
+            })
+            .then(function (data) {
+                if (seq !== loadSeq) {
+                    return;
+                }
+                if (viewer) {
+                    viewer.destroy();
+                    viewer = null;
+                }
+                function launch() {
+                    if (seq !== loadSeq) {
+                        return;   // a newer pick arrived during the deferral
+                    }
+                    viewer = archaeopteryx.launchArchaeopteryx('#phylogram1', tree.file, data, config);
+                }
+                // A big file takes seconds to parse: the viewer's own
+                // "working" card is painted first, the parse runs behind it.
+                if (data.length >= BIG_INPUT_CHARS) {
+                    archaeopteryx.busy('#phylogram1',
+                        'Reading ' + tree.label, (data.length / 1048576).toFixed(1) + ' MB', launch);
+                } else {
+                    launch();
+                }
+            })
+            .catch(function (e) {
+                if (seq !== loadSeq) {
+                    return;
+                }
+                if (viewer) {
+                    viewer.destroy();
+                    viewer = null;
+                }
+                showError(tree.label + ': ' + (e && e.message ? e.message : e));
+            });
+    }
+
+    window.addEventListener('load', function () {
+        buildPicker();
+        document.getElementById('shareView').addEventListener('click', function (e) {
+            e.preventDefault();
+            var link = this;
+            var done = function (ok) {
+                link.textContent = ok ? 'Link copied' : 'Could not copy \u2014 use the address bar';
+                setTimeout(function () {
+                    link.textContent = 'Copy link to this view';
+                }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(window.location.href).then(function () {
+                    done(true);
+                }, function () {
+                    done(false);
+                });
+            } else {
+                done(false);
+            }
+        });
+        loadTree();
+        makeToolbarDraggable(document.getElementById('toolbar'), 'merbecovirus-toolbar-pos');
+    });
+</script>
+</body>
+</html>
