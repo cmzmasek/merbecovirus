@@ -51,6 +51,7 @@
         main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
         main h2 { font-size: 18px; color: var(--muted); font-weight: 600; margin: 28px 0 14px; }
         main h2:first-child { margin-top: 8px; }
+        main .groupmethod { margin: -8px 0 14px; color: var(--muted); font-size: 13px; max-width: 760px; }
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -82,6 +83,7 @@
         .about p { margin: 0 0 10px; color: var(--muted); font-size: 14px; max-width: 760px; }
         .about a { color: var(--accent); text-decoration: none; }
         .about a:hover { text-decoration: underline; }
+        .about code { font-size: 12.5px; background: var(--line); border-radius: 4px; padding: 0 4px; }
         .note {
             background: var(--note);
             border: 1px solid var(--note-line);
@@ -106,9 +108,6 @@
 </header>
 
 <main>
-    <h2>Trees</h2>
-    <div class="grid" id="grid"></div>
-
     <h2 id="aboutHeading">About these trees</h2>
     <div class="about" id="about"></div>
 </main>
@@ -119,6 +118,7 @@
 </footer>
 
 <script src="trees.js"></script>
+<script src="data/tips.js"></script>
 <script>
     (function () {
         var site = window.MERBECOVIRUS;
@@ -145,28 +145,28 @@
         // still being inferred is listed, greyed, and says so.
         // A tree may name a `group`: each group gets its own heading and
         // grid, in the order the groups first appear in the list.
-        var firstGrid = document.getElementById('grid');
         var grids = {};
+        var groupMethod = site.groupMethod || {};
         var gridOf = function (group) {
-            if (!group) {
-                return firstGrid;
-            }
-            if (!grids[group]) {
-                var h = el('h2', null, group);
-                var g = el('div', 'grid');
+            var name = group || 'Trees';
+            if (!grids[name]) {
                 var about = document.getElementById('aboutHeading');
-                about.parentNode.insertBefore(h, about);
+                about.parentNode.insertBefore(el('h2', null, name), about);
+                if (groupMethod[name]) {
+                    about.parentNode.insertBefore(el('p', 'groupmethod', groupMethod[name]), about);
+                }
+                var g = el('div', 'grid');
                 about.parentNode.insertBefore(g, about);
-                grids[group] = g;
+                grids[name] = g;
             }
-            return grids[group];
+            return grids[name];
         };
         site.trees.forEach(function (t) {
             var grid = gridOf(t.group);
             var card = el('div', 'card pending');
             card.appendChild(el('h3', null, t.label));
             card.appendChild(el('p', null, t.desc));
-            if (t.method) {
+            if (t.method && t.method !== groupMethod[t.group]) {
                 card.appendChild(el('p', 'method', t.method));
             }
             var facts = el('p', 'facts');
@@ -175,68 +175,77 @@
             card.appendChild(foot);
             grid.appendChild(card);
 
-            fetch(t.file, {cache: 'no-cache'}).then(function (r) {
+            // The tip count comes from data/tips.js (import-trees.py):
+            // the landing page asks only whether each file is there, it
+            // does not download the trees.
+            var tips = (window.MERBECOVIRUS_TIPS || {})[t.key];
+            fetch(t.file, {method: 'HEAD', cache: 'no-cache'}).then(function (r) {
                 if (!r.ok) {
                     throw new Error('HTTP ' + r.status);
                 }
-                return r.text();
-            }).then(function (text) {
-                // the number of tips, counted in the file itself: a clade
-                // that holds no other clade
-                var tips = countTips(text);
                 if (tips > 0) {
                     facts.textContent = tips.toLocaleString('en-US') + ' tips';
                 }
-                var open = link('tree.html?tree=' + encodeURIComponent(t.key), 'Open tree →');
+                var open = link('tree.html?tree=' + encodeURIComponent(t.key), 'Open tree \u2192');
                 open.className = 'open';
                 card.replaceChild(open, foot);
                 card.className = 'card ready';
             }).catch(function () {
-                foot.textContent = 'Being inferred — not available yet';
+                foot.textContent = 'Being inferred \u2014 not available yet';
             });
         });
 
-        // Tips = clades without a clade of their own. Counted on the text,
-        // so the landing page needs no parser: a <clade> directly closed
-        // before another opens or closes.
-        function countTips(xml) {
-            var tips = 0;
-            var depthHasChild = [];
-            var re = /<clade[\s>]|<\/clade>/g;
-            var m;
-            while ((m = re.exec(xml)) !== null) {
-                if (m[0] === '</clade>') {
-                    if (depthHasChild.pop() === false) {
-                        ++tips;
-                    }
-                } else {
-                    if (depthHasChild.length > 0) {
-                        depthHasChild[depthHasChild.length - 1] = true;
-                    }
-                    depthHasChild.push(false);
-                }
-            }
-            return tips;
-        }
-
         var about = document.getElementById('about');
-        var p1 = el('p');
-        p1.appendChild(document.createTextNode('Every tree is built from the merbecovirus records of '));
-        p1.appendChild(link(site.sourceUrl, site.source));
-        p1.appendChild(document.createTextNode(' as downloaded on ' + site.downloaded
-            + '. Only near-complete genomes enter: single-gene and amplicon submissions cannot be placed in a'
-            + ' whole-genome alignment, and the protein trees are held to the same genomes so that a difference'
-            + ' between two trees says something about the sequence compared, not about which records were sampled.'));
-        about.appendChild(p1);
-        var p2 = el('p');
-        p2.appendChild(document.createTextNode('The trees are made by '));
-        p2.appendChild(link(site.pipelineUrl, site.pipeline));
-        p2.appendChild(document.createTextNode(', which cleans the download, looks up what each record is, removes'
-            + ' duplicates, aligns the sequences and infers the trees; each tree file names the version that made it.'));
-        about.appendChild(p2);
-        about.appendChild(el('p', null, 'In the viewer, the Color-by menu paints tips and branches by a field'
-            + ' (species, host, country, year, where the records state them), the search finds and filters tips,'
-            + ' and a click on a node opens its menu: collapse, re-root, or look at the subtree alone.'));
+        var para = function (parts) {
+            var p = el('p');
+            parts.forEach(function (x) {
+                p.appendChild(typeof x === 'string' ? document.createTextNode(x) : x);
+            });
+            about.appendChild(p);
+        };
+        var em = function (text) {
+            return el('em', null, text);
+        };
+        var code = function (text) {
+            return el('code', null, text);
+        };
+        para(['Every tree is built from the merbecovirus records of ', link(site.sourceUrl, site.source),
+            ' as downloaded on ' + site.downloaded + ': 2,314 records. A record submitted more than once is kept'
+            + ' once (611 copies go), and only near-complete genomes enter (28,000\u201331,000 nt, at most 5%'
+            + ' ambiguous bases): single-gene and amplicon submissions cannot be placed in a whole-genome'
+            + ' alignment. That leaves 803 genomes; 53 of them are identical to another where the two overlap and'
+            + ' differ only by a few bases at the ends, and are folded into it. 750 genomes remain, one tip each.'
+            + ' The date, place and host of a folded or duplicate record are not on the tree.']);
+        para(['The protein trees are cut from the same 750 genomes, so that a difference between two trees says'
+            + ' something about the sequences compared, not about which records were sampled. A protein tree holds'
+            + ' the genomes whose GenBank record annotates that protein; nine records annotate none. The accessory'
+            + ' proteins are found by their names in the records, and records name them differently: the NS3, NS4A,'
+            + ' NS4B and NS5 trees hold MERS-CoV alone, about a third of its genomes; the ORF8b tree holds 578'
+            + ' genomes, a few bat and hedgehog viruses among them, whose sequences fall into three length classes'
+            + ' (112, 143 and about 195 amino acids) not yet explained.']);
+        para(['What is not there: hosts sampled only by partial sequences (sheep, goats, deer, foxes, hares,'
+            + ' donkeys and ticks among them) appear in no tree, and bats and hedgehogs keep a small share of'
+            + ' their records. One genome, OK572989.1, is stored in GenBank as the reverse complement; it was'
+            + ' turned around before the alignment.']);
+        para(['Each tip carries cleaned host fields, offered in the Color-by menu: ', em('Host Clean'),
+            ' (one name for one host, e.g. ', em('Camelus sp.'), ' for \u201ccamel\u201d), ', em('Host Group'),
+            ' (camel, human, bat, hedgehog \u2026) and ', em('Host Note'), '; ', em('Host'),
+            ' is the host as submitted. ', em('Structure'),
+            ' says how close a genome\u2019s spike is to a spike with a 3D structure in the Protein Data Bank:'
+            + ' exact (identical), near (99% identical or more), related (90\u201399%), homolog (below 90%),'
+            + ' or no_spike; a tip\u2019s data names the PDB entries. Both are on every tree, the protein trees'
+            + ' included, since they describe the genome.']);
+        para(['The supports are FastTree\u2019s SH-like local supports, 0 to 100, not bootstrap values. Among'
+            + ' near-identical outbreak genomes many branches have a support near 0: read no fine order there.']);
+        para(['The trees are made by ', link(site.pipelineUrl, site.pipeline),
+            ', which cleans the download, looks up what each record is, removes duplicates, aligns the sequences'
+            + ' and infers the trees; each tree file names the version that made it, the aligner and the tree'
+            + ' program (in the viewer: the \u201ci\u201d button).']);
+        about.appendChild(el('p', null, 'In the viewer, a tip is labelled by its genome\u2019s accession, strain,'
+            + ' country and year, the same in every tree (Metadata fields\u2026 changes that). The Color-by menu'
+            + ' paints tips and branches by a field; Search & Filter finds tips and can show only those, or cut'
+            + ' them out into a tree of their own; a click on a node opens its menu: collapse, re-root, or look'
+            + ' at the subtree alone.'));
         var note = el('p', 'note', 'A research demonstration. The trees are computed automatically from public'
             + ' records and are not curated; they are no basis for clinical or public-health decisions.');
         about.appendChild(note);

@@ -1,0 +1,28 @@
+// written by import-trees.py: the tips of each tree, counted in its file
+window.MERBECOVIRUS_TIPS = {
+    'genome': 750,
+    'spike': 732,
+    'nucleocapsid': 739,
+    'membrane': 741,
+    'envelope': 740,
+    'ns3': 227,
+    'ns4a': 228,
+    'ns4b': 214,
+    'ns5': 219,
+    'orf8b': 578,
+    'nsp1': 736,
+    'nsp2': 737,
+    'pl-pro': 738,
+    'nsp4': 739,
+    '3cl-pro': 739,
+    'nsp6': 738,
+    'nsp7': 739,
+    'nsp8': 739,
+    'nsp9': 739,
+    'nsp10': 739,
+    'rdrp': 729,
+    'helicase': 730,
+    'nsp14': 731,
+    'nsp15': 730,
+    'nsp16': 730
+};
