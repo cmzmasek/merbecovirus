@@ -165,7 +165,7 @@
             var grid = gridOf(t.group);
             var card = el('div', 'card pending');
             card.appendChild(el('h3', null, t.label));
-            card.appendChild(el('p', null, t.desc));
+            card.appendChild(el('p', null, t.note ? t.desc + ' ' + t.note : t.desc));
             if (t.method && t.method !== groupMethod[t.group]) {
                 card.appendChild(el('p', 'method', t.method));
             }

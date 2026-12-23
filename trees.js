@@ -27,8 +27,12 @@
     GROUP_METHOD[REPLICASE] = PROTEIN_METHOD;
     GROUP_METHOD[ACCESSORY] = PROTEIN_METHOD;
 
-    var peptide = function (key, file, label, desc) {
-        return {key: key, file: 'data/ORF1ab_' + file + '_tree.xml', label: label, desc: desc, group: REPLICASE};
+    // `note`: what a reader of the TREE must know (partial sequences in it);
+    // shown after the description on a card and under the method on the
+    // tree's own page
+    var peptide = function (key, file, label, desc, note) {
+        return {key: key, file: 'data/ORF1ab_' + file + '_tree.xml', label: label, desc: desc, note: note,
+            group: REPLICASE};
     };
 
     var trees = [
@@ -49,8 +53,9 @@
         },
         {
             key: 'nucleocapsid', file: 'data/Nucleocapsid_tree.xml', label: 'Nucleocapsid (N)', group: STRUCTURAL,
-            desc: 'The protein that packs the RNA genome. Five tips are partial sequences from Iran (2025), about'
-                + ' 170 of the protein\u2019s 413 residues each: where they sit rests on that part alone.'
+            desc: 'The protein that packs the RNA genome.',
+            note: 'Five tips are partial sequences from Iran (2025), about 170 of the protein\u2019s 413 residues'
+                + ' each: where they sit rests on that part alone.'
         },
         {
             key: 'membrane', file: 'data/Membrane_tree.xml', label: 'Membrane (M)', group: STRUCTURAL,
@@ -73,9 +78,9 @@
         peptide('nsp9', 'NSP9', 'nsp9', 'A small RNA-binding protein of the replication complex.'),
         peptide('nsp10', 'NSP10', 'nsp10', 'The cofactor that switches on nsp14 and nsp16.'),
         peptide('rdrp', 'RdRP', 'nsp12 \u00b7 RNA-dependent RNA polymerase (RdRp)',
-            'The polymerase that copies the genome: the most conserved protein of the virus. Two tips are partial'
-                + ' sequences from camels in Kazakhstan (2025), 157 and 90 residues long: where they sit rests on'
-                + ' that part alone.'),
+            'The polymerase that copies the genome: the most conserved protein of the virus.',
+            'Two tips are partial sequences from camels in Kazakhstan (2025), 157 and 90 residues long: where they'
+                + ' sit rests on that part alone.'),
         peptide('helicase', 'Helicase', 'nsp13 \u00b7 helicase',
             'Unwinds RNA ahead of the polymerase. Where its tree and the RdRp tree disagree, recombination is one'
                 + ' explanation, uncertain branches another.'),

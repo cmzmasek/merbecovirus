@@ -7,7 +7,7 @@ inferred with [repseq](https://github.com/cmzmasek/repseq).
 
 - `index.html`: the landing page, a card per tree.
 - `tree.html?tree=<key>`: the viewer page, with a picker for the other trees.
-- `trees.js`: the one list of trees (key, file, label, description, method,
+- `trees.js`: the one list of trees (key, file, label, description, note, method,
   group), the groups' shared method, and the view a tree opens in. A tree whose
   file is not in `data/` is shown as "being inferred".
 - `data/`: the phyloXML files, exactly as repseq wrote them, and `tips.js`
