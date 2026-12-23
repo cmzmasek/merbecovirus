@@ -42,8 +42,8 @@
             label: 'Whole genomes',
             desc: 'Every distinct near-complete genome of the subgenus, one tip each: MERS-CoV from people and'
                 + ' camels beside its relatives in bats and hedgehogs.',
-            method: 'Nucleotide alignment (MAFFT, the fast --retree 1 setting); FastTree, GTR model, SH-like local'
-                + ' supports; midpoint-rooted, which puts the hedgehog viruses on one side of the root.',
+            method: 'Nucleotide alignment (MAFFT, automatic strategy); FastTree, GTR model, SH-like local supports;'
+                + ' rooted by the records\u2019 taxonomy.',
             group: GENOME
         },
         {

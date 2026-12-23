@@ -28,7 +28,7 @@ window.MERBECOVIRUS_TIPS = {
 };
 // the day each tree was last updated here (a file this import changed: the day of the import)
 window.MERBECOVIRUS_UPDATED = {
-    'genome': '2026-12-21',
+    'genome': '2026-12-23',
     'spike': '2026-12-23',
     'nucleocapsid': '2026-12-23',
     'membrane': '2026-12-23',
