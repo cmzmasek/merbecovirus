@@ -2,7 +2,7 @@
 <phyloxml xmlns="http://www.phyloxml.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:repseq="https://github.com/cmzmasek/repseq" xsi:schemaLocation="http://www.phyloxml.org http://www.phyloxml.org/1.10/phyloxml.xsd">
   <phylogeny rooted="true">
     <name>merbecovirus_proteins_ORF1ab_3CL-pro [protein|MAFFT|FastTree JTT]</name>
-    <description>This tree is based on the 3CL-pro mature peptide (amino-acid), sliced from the ORF1ab polyprotein; each leaf is one representative sequence. | repseq 0.82.2 phylogeny | generated 2026-12-21 22:03:41 UTC | alphabet=protein | MSA=MAFFT v7.520 (2023/Mar/22) | tree=FastTree FastTree Version 2.1.11 Double precision (No SSE3) | model=JTT | bootstrap=none | rooting=taxonomy | markers=3CL-pro</description>
+    <description>This tree is based on the 3CL-pro mature peptide (amino-acid), sliced from the ORF1ab polyprotein; each leaf is one representative sequence. | repseq 0.83.0 phylogeny | generated 2026-12-23 05:01:48 UTC | alphabet=protein | MSA=MAFFT v7.520 (2023/Mar/22) | tree=FastTree FastTree Version 2.1.11 Double precision (No SSE3) | model=JTT | bootstrap=none | rooting=taxonomy | markers=3CL-pro</description>
     <clade>
       <name>Merbecovirus</name>
       <taxonomy>
@@ -22,7 +22,7 @@
           <confidence type="sh_like">96</confidence>
           <clade>
             <branch_length>5e-09</branch_length>
-            <confidence type="sh_like">95</confidence>
+            <confidence type="sh_like">94</confidence>
             <clade>
               <branch_length>5e-09</branch_length>
               <confidence type="sh_like">96</confidence>
@@ -34,22 +34,22 @@
                   <confidence type="sh_like">84</confidence>
                   <clade>
                     <branch_length>5e-09</branch_length>
-                    <confidence type="sh_like">97</confidence>
+                    <confidence type="sh_like">98</confidence>
                     <clade>
                       <branch_length>5e-09</branch_length>
                       <confidence type="sh_like">59</confidence>
                       <clade>
                         <branch_length>5e-09</branch_length>
-                        <confidence type="sh_like">57</confidence>
+                        <confidence type="sh_like">58</confidence>
                         <clade>
                           <branch_length>5e-09</branch_length>
-                          <confidence type="sh_like">95</confidence>
+                          <confidence type="sh_like">96</confidence>
                           <clade>
                             <branch_length>5e-09</branch_length>
-                            <confidence type="sh_like">95</confidence>
+                            <confidence type="sh_like">96</confidence>
                             <clade>
                               <branch_length>5e-09</branch_length>
-                              <confidence type="sh_like">95</confidence>
+                              <confidence type="sh_like">96</confidence>
                               <clade>
                                 <branch_length>5e-09</branch_length>
                                 <confidence type="sh_like">96</confidence>
@@ -18292,6 +18292,49 @@
                                           <property ref="style:font_color" datatype="xsd:token" applies_to="node">#E65050</property>
                                         </clade>
                                         <clade>
+                                          <name>Betacoronavirus_cameli|MN481977.1|Homo_sapiens</name>
+                                          <branch_length>0</branch_length>
+                                          <taxonomy>
+                                            <id provider="ncbi">1335626</id>
+                                            <scientific_name>Betacoronavirus cameli</scientific_name>
+                                          </taxonomy>
+                                          <sequence type="protein">
+                                            <accession source="ncbi">QFN25307.1:3CL-pro</accession>
+                                            <name>3CL-pro</name>
+                                            <domain_architecture length="333">
+                                              <domain from="29" to="312" confidence="1.6e-123">Peptidase_C30</domain>
+                                            </domain_architecture>
+                                          </sequence>
+                                          <sequence type="dna">
+                                            <accession source="ncbi">MN481977.1</accession>
+                                            <name>Middle East respiratory syndrome-related coronavirus isolate Jeddah_9355_2014, partial genome</name>
+                                          </sequence>
+                                          <property ref="repseq:nuc_acc" datatype="xsd:string" applies_to="clade">MN481977.1</property>
+                                          <property ref="repseq:protein_acc" datatype="xsd:string" applies_to="clade">QFN25307.1:3CL-pro</property>
+                                          <property ref="repseq:protein_names" datatype="xsd:string" applies_to="clade">3CL-pro</property>
+                                          <property ref="repseq:host" datatype="xsd:string" applies_to="clade">Homo sapiens</property>
+                                          <property ref="repseq:collection_date" datatype="xsd:string" applies_to="clade">Apr-2014</property>
+                                          <property ref="repseq:country" datatype="xsd:string" applies_to="clade">Saudi Arabia</property>
+                                          <property ref="repseq:strain" datatype="xsd:string" applies_to="clade">Jeddah_9355_2014</property>
+                                          <property ref="repseq:year" datatype="xsd:string" applies_to="clade">2014</property>
+                                          <property ref="repseq:species" datatype="xsd:string" applies_to="clade">Betacoronavirus cameli</property>
+                                          <property ref="repseq:subgenus" datatype="xsd:string" applies_to="clade">Merbecovirus</property>
+                                          <property ref="repseq:genus" datatype="xsd:string" applies_to="clade">Betacoronavirus</property>
+                                          <property ref="repseq:subfamily" datatype="xsd:string" applies_to="clade">Orthocoronavirinae</property>
+                                          <property ref="repseq:family" datatype="xsd:string" applies_to="clade">Coronaviridae</property>
+                                          <property ref="repseq:suborder" datatype="xsd:string" applies_to="clade">Cornidovirineae</property>
+                                          <property ref="repseq:order" datatype="xsd:string" applies_to="clade">Nidovirales</property>
+                                          <property ref="repseq:class" datatype="xsd:string" applies_to="clade">Pisoniviricetes</property>
+                                          <property ref="repseq:structure" datatype="xsd:string" applies_to="clade">not_evaluated</property>
+                                          <property ref="repseq:structure_identity" datatype="xsd:string" applies_to="clade">NA</property>
+                                          <property ref="repseq:structure_scope" datatype="xsd:string" applies_to="clade">NA</property>
+                                          <property ref="repseq:pdb_ids" datatype="xsd:string" applies_to="clade">NA</property>
+                                          <property ref="repseq:host_clean" datatype="xsd:string" applies_to="clade">Homo sapiens</property>
+                                          <property ref="repseq:host_group" datatype="xsd:string" applies_to="clade">Human</property>
+                                          <property ref="repseq:host_note" datatype="xsd:string" applies_to="clade">none</property>
+                                          <property ref="style:font_color" datatype="xsd:token" applies_to="node">#E65050</property>
+                                        </clade>
+                                        <clade>
                                           <name>Betacoronavirus_cameli|MN481978.1|Homo_sapiens</name>
                                           <branch_length>0</branch_length>
                                           <taxonomy>
@@ -28539,13 +28582,13 @@
               </taxonomy>
               <clade>
                 <branch_length>0.00666051</branch_length>
-                <confidence type="sh_like">39</confidence>
+                <confidence type="sh_like">40</confidence>
                 <clade>
                   <branch_length>0.00576941</branch_length>
                   <confidence type="sh_like">64</confidence>
                   <clade>
                     <branch_length>5e-09</branch_length>
-                    <confidence type="sh_like">86</confidence>
+                    <confidence type="sh_like">87</confidence>
                     <clade>
                       <branch_length>0.00287562</branch_length>
                       <confidence type="sh_like">93</confidence>
@@ -29809,7 +29852,7 @@
                     <confidence type="sh_like">95</confidence>
                     <clade>
                       <branch_length>0.0135977</branch_length>
-                      <confidence type="sh_like">94</confidence>
+                      <confidence type="sh_like">93</confidence>
                       <clade>
                         <name>Betacoronavirus_erinacei|KC545386.1|Erinaceus_europaeus</name>
                         <branch_length>5e-09</branch_length>
@@ -29986,7 +30029,7 @@
                 </clade>
                 <clade>
                   <branch_length>5e-09</branch_length>
-                  <confidence type="sh_like">46</confidence>
+                  <confidence type="sh_like">47</confidence>
                   <clade>
                     <branch_length>0.00867984</branch_length>
                     <confidence type="sh_like">96</confidence>
@@ -30869,7 +30912,7 @@
                 <confidence type="sh_like">85</confidence>
                 <clade>
                   <branch_length>0.00286415</branch_length>
-                  <confidence type="sh_like">41</confidence>
+                  <confidence type="sh_like">42</confidence>
                   <clade>
                     <branch_length>5e-09</branch_length>
                     <confidence type="sh_like">0</confidence>
@@ -31141,7 +31184,7 @@
                 <clade>
                   <name>Betacoronavirus pipistrelli</name>
                   <branch_length>5e-09</branch_length>
-                  <confidence type="sh_like">27</confidence>
+                  <confidence type="sh_like">25</confidence>
                   <taxonomy>
                     <scientific_name>Betacoronavirus pipistrelli</scientific_name>
                     <rank>species</rank>

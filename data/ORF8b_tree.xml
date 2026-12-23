@@ -2,7 +2,7 @@
 <phyloxml xmlns="http://www.phyloxml.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:repseq="https://github.com/cmzmasek/repseq" xsi:schemaLocation="http://www.phyloxml.org http://www.phyloxml.org/1.10/phyloxml.xsd">
   <phylogeny rooted="true">
     <name>merbecovirus_proteins_ORF8b [protein|MAFFT|FastTree JTT]</name>
-    <description>This tree is based on the accessory protein ORF8b (amino-acid); each leaf is one representative sequence. Accessory proteins do not drive clustering or the whole-genome tree. | repseq 0.82.2 phylogeny | generated 2026-12-21 21:54:01 UTC | alphabet=protein | MSA=MAFFT v7.520 (2023/Mar/22) | tree=FastTree FastTree Version 2.1.11 Double precision (No SSE3) | model=JTT | bootstrap=none | rooting=taxonomy</description>
+    <description>This tree is based on the accessory protein ORF8b (amino-acid); each leaf is one representative sequence. Accessory proteins do not drive clustering or the whole-genome tree. | repseq 0.83.0 phylogeny | generated 2026-12-23 04:52:14 UTC | alphabet=protein | MSA=MAFFT v7.520 (2023/Mar/22) | tree=FastTree FastTree Version 2.1.11 Double precision (No SSE3) | model=JTT | bootstrap=none | rooting=taxonomy</description>
     <clade>
       <name>Merbecovirus</name>
       <taxonomy>

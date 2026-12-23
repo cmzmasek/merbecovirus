@@ -2,7 +2,7 @@
 <phyloxml xmlns="http://www.phyloxml.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:repseq="https://github.com/cmzmasek/repseq" xsi:schemaLocation="http://www.phyloxml.org http://www.phyloxml.org/1.10/phyloxml.xsd">
   <phylogeny rooted="true">
     <name>merbecovirus_proteins_NS4B [protein|MAFFT|FastTree JTT]</name>
-    <description>This tree is based on the accessory protein NS4B (amino-acid); each leaf is one representative sequence. Accessory proteins do not drive clustering or the whole-genome tree. | repseq 0.82.2 phylogeny | generated 2026-12-21 21:53:22 UTC | alphabet=protein | MSA=MAFFT v7.520 (2023/Mar/22) | tree=FastTree FastTree Version 2.1.11 Double precision (No SSE3) | model=JTT | bootstrap=none | rooting=taxonomy</description>
+    <description>This tree is based on the accessory protein NS4B (amino-acid); each leaf is one representative sequence. Accessory proteins do not drive clustering or the whole-genome tree. | repseq 0.83.0 phylogeny | generated 2026-12-23 04:51:31 UTC | alphabet=protein | MSA=MAFFT v7.520 (2023/Mar/22) | tree=FastTree FastTree Version 2.1.11 Double precision (No SSE3) | model=JTT | bootstrap=none | rooting=taxonomy</description>
     <clade>
       <name>Betacoronavirus cameli</name>
       <taxonomy>
@@ -7652,6 +7652,46 @@
                 <property ref="repseq:structure_identity" datatype="xsd:string" applies_to="clade">99.8</property>
                 <property ref="repseq:structure_scope" datatype="xsd:string" applies_to="clade">ectodomain</property>
                 <property ref="repseq:pdb_ids" datatype="xsd:string" applies_to="clade">7V3L</property>
+                <property ref="repseq:host_clean" datatype="xsd:string" applies_to="clade">Homo sapiens</property>
+                <property ref="repseq:host_group" datatype="xsd:string" applies_to="clade">Human</property>
+                <property ref="repseq:host_note" datatype="xsd:string" applies_to="clade">none</property>
+                <property ref="style:font_color" datatype="xsd:token" applies_to="node">#E65050</property>
+              </clade>
+              <clade>
+                <name>Betacoronavirus_cameli|MN481977.1|Homo_sapiens</name>
+                <branch_length>0</branch_length>
+                <taxonomy>
+                  <id provider="ncbi">1335626</id>
+                  <scientific_name>Betacoronavirus cameli</scientific_name>
+                </taxonomy>
+                <sequence type="protein">
+                  <accession source="ncbi">QFN25300.1</accession>
+                  <name>NS3C protein</name>
+                </sequence>
+                <sequence type="dna">
+                  <accession source="ncbi">MN481977.1</accession>
+                  <name>Middle East respiratory syndrome-related coronavirus isolate Jeddah_9355_2014, partial genome</name>
+                </sequence>
+                <property ref="repseq:nuc_acc" datatype="xsd:string" applies_to="clade">MN481977.1</property>
+                <property ref="repseq:protein_acc" datatype="xsd:string" applies_to="clade">QFN25307.1, QFN25305.1, QFN25306.1, QFN25297.1, QFN25298.1, QFN25299.1, QFN25300.1, QFN25301.1, QFN25302.1, QFN25303.1, QFN25304.1</property>
+                <property ref="repseq:protein_names" datatype="xsd:string" applies_to="clade">ORF1a proteinb protein, ORF1a protein, ORF1b protein, S protein, NS3A protein, NS3B protein, NS3C protein, NS3D protein, E protein, M protein, N protein</property>
+                <property ref="repseq:host" datatype="xsd:string" applies_to="clade">Homo sapiens</property>
+                <property ref="repseq:collection_date" datatype="xsd:string" applies_to="clade">Apr-2014</property>
+                <property ref="repseq:country" datatype="xsd:string" applies_to="clade">Saudi Arabia</property>
+                <property ref="repseq:strain" datatype="xsd:string" applies_to="clade">Jeddah_9355_2014</property>
+                <property ref="repseq:year" datatype="xsd:string" applies_to="clade">2014</property>
+                <property ref="repseq:species" datatype="xsd:string" applies_to="clade">Betacoronavirus cameli</property>
+                <property ref="repseq:subgenus" datatype="xsd:string" applies_to="clade">Merbecovirus</property>
+                <property ref="repseq:genus" datatype="xsd:string" applies_to="clade">Betacoronavirus</property>
+                <property ref="repseq:subfamily" datatype="xsd:string" applies_to="clade">Orthocoronavirinae</property>
+                <property ref="repseq:family" datatype="xsd:string" applies_to="clade">Coronaviridae</property>
+                <property ref="repseq:suborder" datatype="xsd:string" applies_to="clade">Cornidovirineae</property>
+                <property ref="repseq:order" datatype="xsd:string" applies_to="clade">Nidovirales</property>
+                <property ref="repseq:class" datatype="xsd:string" applies_to="clade">Pisoniviricetes</property>
+                <property ref="repseq:structure" datatype="xsd:string" applies_to="clade">not_evaluated</property>
+                <property ref="repseq:structure_identity" datatype="xsd:string" applies_to="clade">NA</property>
+                <property ref="repseq:structure_scope" datatype="xsd:string" applies_to="clade">NA</property>
+                <property ref="repseq:pdb_ids" datatype="xsd:string" applies_to="clade">NA</property>
                 <property ref="repseq:host_clean" datatype="xsd:string" applies_to="clade">Homo sapiens</property>
                 <property ref="repseq:host_group" datatype="xsd:string" applies_to="clade">Human</property>
                 <property ref="repseq:host_note" datatype="xsd:string" applies_to="clade">none</property>
