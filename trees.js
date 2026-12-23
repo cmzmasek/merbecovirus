@@ -49,7 +49,8 @@
         },
         {
             key: 'nucleocapsid', file: 'data/Nucleocapsid_tree.xml', label: 'Nucleocapsid (N)', group: STRUCTURAL,
-            desc: 'The protein that packs the RNA genome.'
+            desc: 'The protein that packs the RNA genome. Five tips are partial sequences from Iran (2025), about'
+                + ' 170 of the protein\u2019s 413 residues each: where they sit rests on that part alone.'
         },
         {
             key: 'membrane', file: 'data/Membrane_tree.xml', label: 'Membrane (M)', group: STRUCTURAL,
@@ -72,7 +73,9 @@
         peptide('nsp9', 'NSP9', 'nsp9', 'A small RNA-binding protein of the replication complex.'),
         peptide('nsp10', 'NSP10', 'nsp10', 'The cofactor that switches on nsp14 and nsp16.'),
         peptide('rdrp', 'RdRP', 'nsp12 \u00b7 RNA-dependent RNA polymerase (RdRp)',
-            'The polymerase that copies the genome: the most conserved protein of the virus.'),
+            'The polymerase that copies the genome: the most conserved protein of the virus. Two tips are partial'
+                + ' sequences from camels in Kazakhstan (2025), 157 and 90 residues long: where they sit rests on'
+                + ' that part alone.'),
         peptide('helicase', 'Helicase', 'nsp13 \u00b7 helicase',
             'Unwinds RNA ahead of the polymerase. Where its tree and the RdRp tree disagree, recombination is one'
                 + ' explanation, uncertain branches another.'),
@@ -125,6 +128,13 @@
         pipeline: 'repseq',
         pipelineUrl: 'https://github.com/cmzmasek/repseq',
         defaultView: DEFAULT_VIEW,
+        // "updated 23 Dec 2026" from the day data/tips.js records for a tree
+        // (import-trees.py), or nothing where it records none
+        updatedText: function (day) {
+            var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day || '');
+            var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return m ? 'updated ' + Number(m[3]) + ' ' + months[Number(m[2]) - 1] + ' ' + m[1] : '';
+        },
         // the method shared by a group's trees, shown once under its heading
         groupMethod: GROUP_METHOD,
         trees: trees

@@ -179,13 +179,13 @@
             // the landing page asks only whether each file is there, it
             // does not download the trees.
             var tips = (window.MERBECOVIRUS_TIPS || {})[t.key];
+            var updated = site.updatedText((window.MERBECOVIRUS_UPDATED || {})[t.key]);
             fetch(t.file, {method: 'HEAD', cache: 'no-cache'}).then(function (r) {
                 if (!r.ok) {
                     throw new Error('HTTP ' + r.status);
                 }
-                if (tips > 0) {
-                    facts.textContent = tips.toLocaleString('en-US') + ' tips';
-                }
+                facts.textContent = [tips > 0 ? tips.toLocaleString('en-US') + ' tips' : '', updated]
+                    .filter(Boolean).join(' \u00b7 ');
                 var open = link('tree.html?tree=' + encodeURIComponent(t.key), 'Open tree \u2192');
                 open.className = 'open';
                 card.replaceChild(open, foot);

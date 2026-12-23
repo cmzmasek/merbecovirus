@@ -6,7 +6,12 @@
 Every file named in FILES is copied as it is (the trees are repseq's own
 output, never edited here), and data/tips.js is written with the number of
 tips of each: the landing page shows it without downloading the trees.
+
+tips.js also holds the day each tree was last updated here: today for a
+file whose bytes this run changed (or that is new), the day already
+recorded for one it left as it was.
 """
+import datetime
 import os
 import re
 import shutil
@@ -44,9 +49,26 @@ def main():
     data = os.path.join(here, 'data')
     os.makedirs(data, exist_ok=True)
     counts = {}
+    # the days recorded by the last import, read back from tips.js
+    updated = {}
+    tips_js = os.path.join(data, 'tips.js')
+    if os.path.exists(tips_js):
+        with open(tips_js, encoding='utf-8') as f:
+            block = re.search(r'MERBECOVIRUS_UPDATED = \{(.*?)\}', f.read(), re.S)
+        if block:
+            updated = dict(re.findall(r"'([^']+)': '(\d{4}-\d{2}-\d{2})'", block.group(1)))
+    today = datetime.date.today().isoformat()
     for key, (run, rel) in FILES.items():
         src = os.path.join(runs[run], rel)
         dst = os.path.join(data, os.path.basename(rel))
+        with open(src, 'rb') as f:
+            new = f.read()
+        old = None
+        if os.path.exists(dst):
+            with open(dst, 'rb') as f:
+                old = f.read()
+        if old != new or key not in updated:
+            updated[key] = today
         shutil.copyfile(src, dst)
         with open(dst, encoding='utf-8') as f:
             counts[key] = tips(f.read())
@@ -55,6 +77,10 @@ def main():
         f.write('// written by import-trees.py: the tips of each tree, counted in its file\n')
         f.write('window.MERBECOVIRUS_TIPS = {\n')
         f.write(',\n'.join("    '%s': %d" % (k, v) for k, v in counts.items()))
+        f.write('\n};\n')
+        f.write('// the day each tree was last updated here (a file this import changed: the day of the import)\n')
+        f.write('window.MERBECOVIRUS_UPDATED = {\n')
+        f.write(',\n'.join("    '%s': '%s'" % (k, updated[k]) for k in counts))
         f.write('\n};\n')
 
 

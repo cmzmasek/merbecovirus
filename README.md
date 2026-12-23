@@ -11,7 +11,8 @@ inferred with [repseq](https://github.com/cmzmasek/repseq).
   group), the groups' shared method, and the view a tree opens in. A tree whose
   file is not in `data/` is shown as "being inferred".
 - `data/`: the phyloXML files, exactly as repseq wrote them, and `tips.js`
-  (their tip counts, so the landing page need not download them).
+  (their tip counts, so the landing page need not download them, and the day
+  each tree was last updated: the day of the import that changed its file).
 - `import-trees.py`: copies a run's trees into `data/` and writes `tips.js`:
 
       python3 -I import-trees.py <genome run dir> <proteins run dir>

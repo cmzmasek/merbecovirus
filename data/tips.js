@@ -26,3 +26,31 @@ window.MERBECOVIRUS_TIPS = {
     'nsp15': 731,
     'nsp16': 731
 };
+// the day each tree was last updated here (a file this import changed: the day of the import)
+window.MERBECOVIRUS_UPDATED = {
+    'genome': '2026-12-21',
+    'spike': '2026-12-23',
+    'nucleocapsid': '2026-12-23',
+    'membrane': '2026-12-23',
+    'envelope': '2026-12-23',
+    'ns3': '2026-12-23',
+    'ns4a': '2026-12-23',
+    'ns4b': '2026-12-23',
+    'ns5': '2026-12-23',
+    'orf8b': '2026-12-23',
+    'nsp1': '2026-12-23',
+    'nsp2': '2026-12-23',
+    'pl-pro': '2026-12-23',
+    'nsp4': '2026-12-23',
+    '3cl-pro': '2026-12-23',
+    'nsp6': '2026-12-23',
+    'nsp7': '2026-12-23',
+    'nsp8': '2026-12-23',
+    'nsp9': '2026-12-23',
+    'nsp10': '2026-12-23',
+    'rdrp': '2026-12-23',
+    'helicase': '2026-12-23',
+    'nsp14': '2026-12-23',
+    'nsp15': '2026-12-23',
+    'nsp16': '2026-12-23'
+};

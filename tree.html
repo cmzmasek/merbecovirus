@@ -20,6 +20,7 @@
     <script src="draggable-toolbar.js"></script>
     <script src="lib/canvg.global.js"></script>
     <script src="trees.js"></script>
+    <script src="data/tips.js"></script>
 
     <style>
         html, body {
@@ -82,6 +83,7 @@
     <span class="title">Merbecovirus</span> &nbsp;&middot;&nbsp; <a href="index.html">all trees&nbsp;↗</a>
     <select id="treePicker" aria-label="Tree"></select>
     <span class="desc" id="treeDesc"></span>
+    <span class="desc" id="treeFacts"></span>
     <span class="desc"><a href="#" id="shareView" title="Copies this page's address, the view included">Copy link to this view</a></span>
 </div>
 
@@ -149,6 +151,10 @@
         showError('');
         document.title = 'Merbecovirus — ' + tree.label;
         document.getElementById('treeDesc').textContent = tree.method || '';
+        // the tips and the day of the last update, both written by import-trees.py
+        var tips = (window.MERBECOVIRUS_TIPS || {})[key];
+        document.getElementById('treeFacts').textContent = [tips > 0 ? tips.toLocaleString('en-US') + ' tips' : '',
+            SITE.updatedText((window.MERBECOVIRUS_UPDATED || {})[key])].filter(Boolean).join(' \u00b7 ');
 
         // Almost nothing to configure: the viewer works the display out from
         // what each tree carries. A tree's own `config` (trees.js) is merged
