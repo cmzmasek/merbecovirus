@@ -47,6 +47,17 @@
             group: GENOME
         },
         {
+            key: 'backbone',
+            file: 'data/merbecovirus_backbone100b_tree.xml',
+            label: 'Whole genomes, clustered',
+            desc: 'The same genomes reduced to 103 representatives, one for each cluster of genomes at least 99.3%'
+                + ' identical: the backbone of the subgenus, with a bootstrap support on every branch.',
+            method: 'Clustering (MMseqs2, 99.3% identity over at least 99% of both genomes); nucleotide alignment'
+                + ' (MAFFT, automatic strategy); IQ-TREE, GTR+F+I+R5 model, 100 bootstrap replicates; rooted by'
+                + ' the records\u2019 taxonomy.',
+            group: GENOME
+        },
+        {
             key: 'spike', file: 'data/Spike_tree.xml', label: 'Spike (S)', group: STRUCTURAL,
             desc: 'The surface glycoprotein that binds the host\u2019s receptor. The structure field says how close'
                 + ' each spike is to one with a solved 3D structure.'

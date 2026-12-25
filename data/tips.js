@@ -1,6 +1,7 @@
 // written by import-trees.py: the tips of each tree, counted in its file
 window.MERBECOVIRUS_TIPS = {
     'genome': 750,
+    'backbone': 103,
     'spike': 733,
     'nucleocapsid': 745,
     'membrane': 742,
@@ -29,6 +30,7 @@ window.MERBECOVIRUS_TIPS = {
 // the day each tree was last updated here (a file this import changed: the day of the import)
 window.MERBECOVIRUS_UPDATED = {
     'genome': '2026-12-23',
+    'backbone': '2026-12-25',
     'spike': '2026-12-23',
     'nucleocapsid': '2026-12-23',
     'membrane': '2026-12-23',

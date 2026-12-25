@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copies the trees of a repseq run into data/ and counts their tips.
 
-    python3 -I import-trees.py <genome run dir> <proteins run dir>
+    python3 -I import-trees.py <genome run dir> <proteins run dir> <backbone run dir>
 
 Every file named in FILES is copied as it is (the trees are repseq's own
 output, never edited here), and data/tips.js is written with the number of
@@ -20,6 +20,7 @@ import sys
 # key -> (which run, path inside that run's directory)
 FILES = {
     'genome': ('genome', 'merbecovirus_genome_tree.xml'),
+    'backbone': ('backbone', 'merbecovirus_backbone100b_tree.xml'),
 }
 for p in ['Spike', 'Nucleocapsid', 'Membrane', 'Envelope', 'NS3', 'NS4A', 'NS4B', 'NS5', 'ORF8b']:
     FILES[p.lower()] = ('proteins', 'merbecovirus_proteins_extra_protein/' + p + '_tree.xml')
@@ -44,7 +45,7 @@ def tips(xml):
 
 
 def main():
-    runs = {'genome': sys.argv[1], 'proteins': sys.argv[2]}
+    runs = {'genome': sys.argv[1], 'proteins': sys.argv[2], 'backbone': sys.argv[3]}
     here = os.path.dirname(os.path.abspath(__file__))
     data = os.path.join(here, 'data')
     os.makedirs(data, exist_ok=True)

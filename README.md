@@ -15,7 +15,7 @@ inferred with [repseq](https://github.com/cmzmasek/repseq).
   each tree was last updated: the day of the import that changed its file).
 - `import-trees.py`: copies a run's trees into `data/` and writes `tips.js`:
 
-      python3 -I import-trees.py <genome run dir> <proteins run dir>
+      python3 -I import-trees.py <genome run dir> <proteins run dir> <backbone run dir>
 - `lib/`: a copy of the viewer's libraries; `./sync-lib.sh` refreshes it from
   the Archaeopteryx.js checkout beside this folder.
 
