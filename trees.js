@@ -14,6 +14,8 @@
 //   group   trees naming the same group share a heading (index.html) and a
 //           section of the picker (tree.html)
 //   config  optional launch settings for the viewer, merged over the defaults
+//   view    optional: the view this tree opens in when the address names none,
+//           in place of the site's default view
 (function () {
     var GENOME = 'Whole genome';
     var STRUCTURAL = 'Structural proteins';
@@ -30,6 +32,10 @@
     // `note`: what a reader of the TREE must know (partial sequences in it);
     // shown after the description on a card and under the method on the
     // tree's own page
+    // The site's default view (DEFAULT_VIEW below), with Support Dots on
+    var SUPPORT_VIEW = 'show=external,properties,autoHide,visualizations,visualStyles,supportDots'
+        + '&labelFields=repseq%3Anuc_acc,repseq%3Astrain,repseq%3Acountry,repseq%3Ayear';
+
     var peptide = function (key, file, label, desc, note) {
         return {key: key, file: 'data/ORF1ab_' + file + '_tree.xml', label: label, desc: desc, note: note,
             group: REPLICASE};
@@ -55,7 +61,10 @@
             method: 'Clustering (MMseqs2, 99.3% identity over at least 99% of both genomes); nucleotide alignment'
                 + ' (MAFFT, automatic strategy); IQ-TREE, GTR+F+I+R5 model, 100 bootstrap replicates; rooted by'
                 + ' the records\u2019 taxonomy.',
-            group: GENOME
+            group: GENOME,
+            // the bootstrap supports are this tree's point: a dot on every branch at 95% or more
+            // (the site's view, with Support Dots added; a view states every switch)
+            view: SUPPORT_VIEW
         },
         {
             key: 'spike', file: 'data/Spike_tree.xml', label: 'Spike (S)', group: STRUCTURAL,

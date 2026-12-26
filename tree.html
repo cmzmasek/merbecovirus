@@ -167,7 +167,7 @@
         // The view rides in the address's hash: a shared link opens the tree
         // as it was left; every change rewrites the hash in place.
         var view = archaeopteryx.decodeViewState(window.location.hash)
-            || (SITE.defaultView ? archaeopteryx.decodeViewState(SITE.defaultView) : null);
+            || (tree.view || SITE.defaultView ? archaeopteryx.decodeViewState(tree.view || SITE.defaultView) : null);
         if (view) {
             config.view = view;
         }
