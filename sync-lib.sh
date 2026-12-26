@@ -4,5 +4,4 @@
 set -e
 SRC="${1:-../ArchaeopteryxJS/docs}"
 command cp -f "$SRC"/lib/*.js lib/
-command cp -f "$SRC"/draggable-toolbar.js .
 grep -m1 "const VERSION" lib/archaeopteryx.js

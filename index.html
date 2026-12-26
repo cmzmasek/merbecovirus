@@ -216,6 +216,10 @@
             + ' alignment. That leaves 803 genomes; 53 of them are identical to another where the two overlap and'
             + ' differ only by a few bases at the ends, and are folded into it. 750 genomes remain, one tip each.'
             + ' The date, place and host of a folded or duplicate record are not on the tree.']);
+        para(['The clustered tree shows the same 750 genomes in fewer tips: genomes at least 99.3% identical over'
+            + ' at least 99% of both are put in one cluster, and one genome stands for each. 103 representatives'
+            + ' remain, few enough to give every branch a bootstrap support and to see the whole subgenus at once;'
+            + ' the many near-identical outbreak genomes of MERS-CoV become a handful of tips.']);
         para(['The protein trees are cut from the same 750 genomes, so that a difference between two trees says'
             + ' something about the sequences compared, not about which records were sampled. A protein tree holds'
             + ' the genomes whose GenBank record annotates that protein; nine records annotate none. The accessory'
@@ -236,7 +240,9 @@
             + ' or no_spike; a tip\u2019s data names the PDB entries. Both are on every tree, the protein trees'
             + ' included, since they describe the genome.']);
         para(['The supports are FastTree\u2019s SH-like local supports, 0 to 100, not bootstrap values. Among'
-            + ' near-identical outbreak genomes many branches have a support near 0: read no fine order there.']);
+            + ' near-identical outbreak genomes many branches have a support near 0: read no fine order there.'
+            + ' The clustered tree alone carries bootstrap supports (IQ-TREE, 100 replicates), and opens with a'
+            + ' dot on every branch supported at 95% or more.']);
         para(['The trees are made by ', link(site.pipelineUrl, site.pipeline),
             ', which cleans the download, looks up what each record is, removes duplicates, aligns the sequences'
             + ' and infers the trees; each tree file names the version that made it, the aligner and the tree'

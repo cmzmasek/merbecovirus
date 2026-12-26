@@ -17,7 +17,6 @@
     <script src="lib/phyloxml.js"></script>
     <script src="lib/forester.js"></script>
     <script src="lib/archaeopteryx.js"></script>
-    <script src="draggable-toolbar.js"></script>
     <script src="lib/canvg.global.js"></script>
     <script src="trees.js"></script>
     <script src="data/tips.js"></script>
@@ -28,46 +27,79 @@
             height: 100%;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
-        /* A floating card in the top-right corner, clear of the viewer's own
-           control panel (top-left), and draggable (draggable-toolbar.js). */
-        #toolbar {
-            position: fixed;
-            top: 10px;
-            right: 12px;
-            z-index: 1000;
-            width: 260px;
-            padding: 9px 12px;
-            background: rgba(34, 48, 60, 0.95);
-            color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-            font-size: 13px;
-            cursor: grab;
-            touch-action: none;
-            user-select: none;
+        /* The page is a column: a slim bar, then the viewer in all that is
+           left. The bar takes its own room, so it covers nothing the viewer
+           draws (a floating card hid the top of a track at the right edge). */
+        body {
+            display: flex;
+            flex-direction: column;
         }
-        #toolbar.dragging { cursor: grabbing; }
+        #toolbar {
+            flex: none;
+            position: relative;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 14px;
+            padding: 6px 12px;
+            background: #22303c;
+            color: #fff;
+            font-size: 13px;
+        }
         #toolbar .title { font-weight: 600; font-style: italic; }
         #toolbar a { color: #7fc4ff; text-decoration: none; }
+        #toolbar a:hover { text-decoration: underline; }
         #toolbar select {
             font-size: 13px;
-            padding: 4px 6px;
-            width: 100%;
-            margin-top: 6px;
-            box-sizing: border-box;
+            padding: 3px 6px;
+            max-width: 100%;
         }
-        #toolbar .desc {
-            display: block;
-            color: #b9c6d1;
+        #toolbar .facts { color: #b9c6d1; }
+        #toolbar .spacer { flex: 1 1 0; }
+        #toolbar button {
+            font: inherit;
+            color: #fff;
+            background: transparent;
+            border: 1px solid #5b6c7a;
+            border-radius: 6px;
+            padding: 3px 9px;
+            cursor: pointer;
+        }
+        #toolbar button:hover, #toolbar button[aria-expanded="true"] { background: #33475a; }
+        /* The method and the note of the tree on view, opened from the bar. */
+        #treeAbout {
+            position: absolute;
+            top: 100%;
+            right: 12px;
             margin-top: 6px;
-            line-height: 1.35;
+            width: 320px;
+            max-width: calc(100vw - 24px);
+            box-sizing: border-box;
+            padding: 10px 34px 10px 12px;
+            background: rgba(34, 48, 60, 0.97);
+            color: #dbe4ea;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            line-height: 1.4;
+        }
+        #treeAbout[hidden] { display: none; }
+        #treeAbout p { margin: 0 0 8px; }
+        #treeAbout p:last-of-type { margin-bottom: 0; }
+        #treeAbout p:empty { display: none; }
+        #toolbar #treeAboutClose {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            border: 0;
+            padding: 2px 7px;
+            font-size: 15px;
+            line-height: 1;
         }
         #phylogram1 {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            flex: 1 1 0;
+            min-height: 0;
+            position: relative;
         }
         #errbox {
             color: #a00;
@@ -80,12 +112,18 @@
 </head>
 <body>
 <div id="toolbar">
-    <span class="title">Merbecovirus</span> &nbsp;&middot;&nbsp; <a href="index.html">all trees&nbsp;↗</a>
+    <span><span class="title">Merbecovirus</span> &nbsp;&middot;&nbsp; <a href="index.html">all trees&nbsp;↗</a></span>
     <select id="treePicker" aria-label="Tree"></select>
-    <span class="desc" id="treeDesc"></span>
-    <span class="desc" id="treeNote"></span>
-    <span class="desc" id="treeFacts"></span>
-    <span class="desc"><a href="#" id="shareView" title="Copies this page's address, the view included">Copy link to this view</a></span>
+    <span class="facts" id="treeFacts"></span>
+    <span class="spacer"></span>
+    <a href="#" id="shareView" title="Copies this page's address, the view included">Copy link to this view</a>
+    <button type="button" id="treeAboutButton" aria-expanded="false" aria-controls="treeAbout"
+            title="How this tree was made">About this tree</button>
+    <div id="treeAbout" hidden>
+        <button type="button" id="treeAboutClose" title="Close" aria-label="Close">&times;</button>
+        <p id="treeDesc"></p>
+        <p id="treeNote"></p>
+    </div>
 </div>
 
 <pre id="errbox"></pre>
@@ -242,7 +280,31 @@
             }
         });
         loadTree();
-        makeToolbarDraggable(document.getElementById('toolbar'), 'merbecovirus-toolbar-pos');
+        // "About this tree": the method and the note, closed by its own
+        // control, by Escape, or by a click anywhere else.
+        var aboutButton = document.getElementById('treeAboutButton');
+        var aboutPanel = document.getElementById('treeAbout');
+        var showAbout = function (on) {
+            aboutPanel.hidden = !on;
+            aboutButton.setAttribute('aria-expanded', on ? 'true' : 'false');
+        };
+        aboutButton.addEventListener('click', function () {
+            showAbout(aboutPanel.hidden);
+        });
+        document.getElementById('treeAboutClose').addEventListener('click', function () {
+            showAbout(false);
+            aboutButton.focus();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !aboutPanel.hidden) {
+                showAbout(false);
+            }
+        });
+        document.addEventListener('pointerdown', function (e) {
+            if (!aboutPanel.hidden && !aboutPanel.contains(e.target) && !aboutButton.contains(e.target)) {
+                showAbout(false);
+            }
+        });
     });
 </script>
 </body>
